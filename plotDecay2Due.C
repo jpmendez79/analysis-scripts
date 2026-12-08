@@ -13,8 +13,8 @@ void plotDecay2Due() {
   double sin2_2theta_mue_max = 0.01;
   double sin2_2theta_ee_min = 0.1;
   double sin2_2theta_ee_max = 0.5;
-  /* double baseline = 470; */
-  double baseline = 679;
+  double baseline = 470;
+  // double baseline = 679;
   double E_nu_min = 0;
   double E_nu_max = 2500;
   // double Enu = 1000;
@@ -25,7 +25,7 @@ void plotDecay2Due() {
 
   TH2D * h1 =
     new TH2D("prob_ue",
-             "#nu_{#mu} #rightarrow #nu_{e} Appearance; sin2_2theta_mue;g^{2};)",
+             "#nu_{#mu} #rightarrow #nu_{e} Appearance; sin^{2}(2#theta_{#mue});g^{2};)",
              xbins, sin2_2theta_mue_min, sin2_2theta_mue_max, ybins, g2_min, g2_max);
   TH2D * h2 =
     new TH2D("prob_ee",
@@ -39,7 +39,7 @@ void plotDecay2Due() {
   return (tosc_sin2_2theta_14 / 4) * (1 - 2*exp(-1 * lambda / 2) * cos_2Delta +exp(-1 * lambda));
 };
 
-  
+
   for (int i = 0; i <= xbins; i++) {
     double x1 = h1->GetXaxis()->GetBinCenter(i);
     /* double x2 = h2->GetXaxis()->GetBinCenter(i); */
@@ -64,8 +64,18 @@ void plotDecay2Due() {
       // cout << prob;
     }
   }
+mendezstyle::CenterTitles(h1);
 mendezstyle::WesZPalette(255);
-h1->Draw("colz");
-
+// h1->Draw("colz");
+//   auto pave = new TPaveText(0.6, 0.55, 0.78, 0.75, "NDC NB");
+//   pave->SetBorderSize(0);
+//   pave->SetFillStyle(0);
+//   pave->SetTextSizePixels(35);
+//   pave->SetTextAlign(12);
+//   TText* head = pave->AddText("Parameters:");
+//   head->SetTextFont(62);
+//   pave->AddText(Form(" Baseline = %.2f m", baseline));
+//   pave->AddText(Form("#Deltam^{2}_{41} = %.2f eV^{2}", idm2));
+// pave->Draw();
+h1->SaveAs("prob2Due.root");
 }
-

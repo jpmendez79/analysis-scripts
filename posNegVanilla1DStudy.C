@@ -4,15 +4,18 @@ void posNegVanilla1DStudy() {
   double ig2 = 2.5 * TMath::Pi();
 /* double ig2 = 0; */
   double baseline = 470;
+// List of points   double pts_x[2] = Cyan (0.1059,1.884), (0.2371, 29.85)};
 
-    auto neg_prob_uu = [idm2, baseline](double sin2_2theta_ee, double ig2, double Enu) { 
+
+
+    auto neg_prob_uu = [idm2, baseline](double sin2_2theta_ee, double ig2, double Enu) {
     double x = ( 1 - sqrt(1-sin2_2theta_ee) )/2;// solution of >1/2
   double Delta = 1.267 * idm2 * baseline / Enu;
   double cos_2Delta = cos(2*Delta);
   double lambda = Delta * ig2 / (4 * TMath::Pi());
   return 1 - 2*x*(1 - exp(-1 * lambda / 2) * cos_2Delta) + x*x*(1 - 2*exp(-1 * lambda / 2) * cos_2Delta +exp(-1 * lambda));
  };
-    auto pos_prob_uu = [idm2, baseline](double sin2_2theta_ee, double ig2, double Enu) { 
+    auto pos_prob_uu = [idm2, baseline](double sin2_2theta_ee, double ig2, double Enu) {
     double x = ( 1 + sqrt(1-sin2_2theta_ee) )/2;// solution of >1/2
   double Delta = 1.267 * idm2 * baseline / Enu;
   double cos_2Delta = cos(2*Delta);
@@ -47,7 +50,7 @@ pos->SetLineColor(kRed);
 neg->SetLineColor(kBlue);
 van->SetLineColor(kGreen);
 
-/* van->Draw(); */
-neg->Draw();
-pos->Draw("same");
+van->Draw();
+neg->Draw("same");
+// pos->Draw("same");
 }
