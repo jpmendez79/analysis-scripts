@@ -6,14 +6,16 @@ TLegend * MakeLegend(float left=0.7, float bottom=0.5, float right=0.9, float to
 
   return leg;
 }
-
+TString truthString = "/home/jpmendez/analysis/spectral-truth-diff/data/"
+						 "test13-seq37810-truth-spectrum.root";
+TString fitString = "/home/jpmendez/analysis/spectral-truth-diff/data/test13-seq37810-bestfit-spectrum.root";
 void plotSpectralDiff() {
   TH1D *truth = new TH1D("truth", "hist", 25, 0, 2500);
   TH1D *fit = new TH1D("fit","hist", 25, 0, 2500);
 
-	TFile *truthFile = TFile::Open("~/analysis/bestfit/study/truth-spectrum.root", "READ");
+	TFile *truthFile = TFile::Open(truthString, "READ");
 	TMatrixT<double> *truth_mat = (TMatrixT<double>*)truthFile->Get("mat_truth");
-	TFile *fitFile = TFile::Open("~/analysis/bestfit/study/bestfit-spectrum.root", "READ");
+	TFile *fitFile = TFile::Open(fitString, "READ");
 	TMatrixT<double> *fit_mat =	(TMatrixT<double> *)fitFile->Get("mat_bestfit");
 	int binindex = 1;
 	for (int i = 52; i <= 77; i++) {
