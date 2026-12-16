@@ -55,7 +55,7 @@ mendezstyle::CenterTitles(ha);
   leg->Draw();
 
   c->Update();
-
+jo
 }
 
 
